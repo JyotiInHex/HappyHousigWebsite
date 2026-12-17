@@ -45,3 +45,8 @@
     }
   }
 }
+
+.noscroll { scrollbar-width: none; }
+.noscroll::-webkit-scrollbar { display: none; }
+.page-in { animation: pagein 1.1s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes pagein { from { opacity: 0; } to { opacity: 1; } }
