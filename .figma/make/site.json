@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Discover homes through immersive storytelling and cinematic visuals. This luxury real estate platform combines editorial design with AI-powered interior visualization to help buyers explore properties as lifestyle experiences rather than transactions.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
