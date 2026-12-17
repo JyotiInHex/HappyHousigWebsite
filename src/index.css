@@ -1,6 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
 @import 'tailwindcss';
 
+@theme {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --color-bone: #f4efe7;
+  --color-ink: #1c1a17;
+  --color-clay: #a8845f;
+}
+
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 1.4s cubic-bezier(.2,.7,.2,1), transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+.drift { animation: drift 22s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: scale(1.08) translateX(-1%); } to { transform: scale(1.16) translateX(1%); } }
+.shimmer { background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); background-size: 250% 100%; animation: shim 1.6s linear infinite; }
+@keyframes shim { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+.fadeup { animation: fadeup 2s .3s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes fadeup { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+.scrollline { animation: sl 2.4s ease-in-out infinite; transform-origin: top; }
+@keyframes sl { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+
 @layer base {
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); background: #f4efe7; color: #1c1a17; }
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
