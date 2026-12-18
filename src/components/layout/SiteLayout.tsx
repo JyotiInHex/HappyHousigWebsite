@@ -8,7 +8,7 @@ export function SiteLayout() {
   const location = useLocation()
   const { open, setOpen, hoveredItem, setHoveredItem } = useSiteMenu(location.pathname)
 
-  useLenisScroll(location.pathname, open)
+  useLenisScroll(open)
   useParallaxScroll(location.pathname)
 
   const currentIndex = journey.findIndex(
