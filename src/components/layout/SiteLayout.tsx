@@ -1,5 +1,6 @@
 import { Link, Outlet, ScrollRestoration, useLocation } from "react-router"
 import { journey } from "../../data/navigation"
+import { useLenisScroll } from "../../hooks/useLenisScroll"
 import { useParallaxScroll } from "../../hooks/useParallaxScroll"
 import { useSiteMenu } from "../../hooks/useSiteMenu"
 
@@ -7,6 +8,7 @@ export function SiteLayout() {
   const location = useLocation()
   const { open, setOpen, hoveredItem, setHoveredItem } = useSiteMenu(location.pathname)
 
+  useLenisScroll(location.pathname, open)
   useParallaxScroll(location.pathname)
 
   const currentIndex = journey.findIndex(
