@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react"
 import { Link, useSearchParams } from "react-router"
 import { bySlug, properties } from "../data"
-import { Eyebrow, NextStop, Reveal } from "../ui"
+import { Eyebrow, NextStop, Reveal } from "../components"
 
 const slots = [
   { t: "09:00", n: "First light", note: "Mist, birdsong, empty rooms" },
