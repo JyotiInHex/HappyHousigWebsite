@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react"
 import Lenis from "lenis"
 import "lenis/dist/lenis.css"
 
-export function useLenisScroll(pathname: string, menuOpen: boolean) {
+export function useLenisScroll(menuOpen: boolean) {
   const lenisRef = useRef<Lenis | null>(null)
 
   useEffect(() => {
@@ -11,6 +11,7 @@ export function useLenisScroll(pathname: string, menuOpen: boolean) {
       anchors: true,
       lerp: 0.1,
       smoothWheel: true,
+      stopInertiaOnNavigate: true,
     })
 
     lenisRef.current = lenis
@@ -20,10 +21,6 @@ export function useLenisScroll(pathname: string, menuOpen: boolean) {
       lenisRef.current = null
     }
   }, [])
-
-  useEffect(() => {
-    lenisRef.current?.scrollTo(0, { immediate: true })
-  }, [pathname])
 
   useEffect(() => {
     if (menuOpen) lenisRef.current?.stop()
