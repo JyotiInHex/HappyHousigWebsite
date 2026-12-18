@@ -80,7 +80,7 @@ export default function Experience() {
       <section className="px-6 md:px-14 pb-32 max-w-7xl mx-auto grid lg:grid-cols-12 gap-16">
         <div className="lg:col-span-7 space-y-20">
           <div>
-            <p className="font-serif italic text-clay text-2xl mb-6">i. The house</p>
+            <p className="font-hand text-clay text-2xl mb-6">i. The house</p>
             <div className="flex flex-wrap gap-2">
               {properties.map((x) => (
                 <button key={x.slug} onClick={() => setSlug(x.slug)} className={`px-5 py-3 text-sm font-light border transition-colors ${x.slug === slug ? "bg-ink text-bone border-ink" : "border-ink/25 hover:border-ink"}`}>{x.name}</button>
@@ -89,7 +89,7 @@ export default function Experience() {
           </div>
 
           <div>
-            <p className="font-serif italic text-clay text-2xl mb-6">ii. The day</p>
+            <p className="font-hand text-clay text-2xl mb-6">ii. The day</p>
             <div className="flex items-center justify-between mb-6">
               <h2 className="font-serif text-4xl font-light">{mons[month.getMonth()]} <span className="text-ink/40">{month.getFullYear()}</span></h2>
               <div className="flex gap-2">
@@ -110,7 +110,7 @@ export default function Experience() {
           </div>
 
           <div className={`transition-opacity duration-700 ${date ? "opacity-100" : "opacity-30 pointer-events-none"}`}>
-            <p className="font-serif italic text-clay text-2xl mb-6">iii. The hour</p>
+            <p className="font-hand text-clay text-2xl mb-6">iii. The hour</p>
             <div className="grid sm:grid-cols-2 gap-3">
               {slots.map((s, n) => (
                 <button key={s.t} onClick={() => setSlot(n)} className={`text-left p-5 border transition-colors ${slot === n ? "bg-ink text-bone border-ink" : "border-ink/20 hover:border-ink"}`}>
@@ -122,7 +122,7 @@ export default function Experience() {
           </div>
 
           <div className={`transition-opacity duration-700 ${slot !== null ? "opacity-100" : "opacity-30 pointer-events-none"}`}>
-            <p className="font-serif italic text-clay text-2xl mb-6">iv. You</p>
+            <p className="font-hand text-clay text-2xl mb-6">iv. You</p>
             <div className="grid sm:grid-cols-2 gap-8">
               <label className="block"><span className="text-[10px] tracking-[.3em] uppercase text-ink/45">Your name</span>
                 <input value={name} onChange={(e) => setName(e.target.value)} className="mt-1 w-full bg-transparent border-b border-ink/30 focus:border-ink outline-none py-2 font-serif text-2xl" /></label>

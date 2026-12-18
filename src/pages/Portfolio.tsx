@@ -10,7 +10,7 @@ function Row({ title, note, slugs, idx }: (typeof collections)[number] & { idx: 
     <section className="py-16 md:py-24">
       <div className="px-6 md:px-14 flex items-end justify-between mb-10 gap-6">
         <Reveal>
-          <p className="font-serif italic text-clay text-xl mb-2">Collection {["I", "II", "III"][idx]}</p>
+          <p className="font-hand text-clay text-lg mb-2">Collection {["I", "II", "III"][idx]}</p>
           <h2 className="font-serif font-light text-4xl md:text-7xl">{title}</h2>
           <p className="text-ink/55 font-light mt-3">{note}</p>
         </Reveal>

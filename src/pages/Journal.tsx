@@ -91,7 +91,7 @@ export default function Journal() {
           <section className="py-32 md:py-44 px-6 md:px-14 max-w-7xl mx-auto">
             <Reveal className="max-w-3xl">
               <Eyebrow>A note from your curator</Eyebrow>
-              <p className="font-serif italic text-3xl md:text-4xl font-light leading-snug">“{letter(said, res)}”</p>
+              <p className="font-hand text-2xl md:text-3xl leading-relaxed">“{letter(said, res)}”</p>
               <p className="mt-6 text-ink/40 text-sm font-light">You wrote: {said}</p>
             </Reveal>
             <div className="mt-24 space-y-28">
@@ -102,7 +102,7 @@ export default function Journal() {
                       <img src={m.p.img} alt={m.p.name} className="absolute inset-0 size-full object-cover transition-transform duration-[2200ms] group-hover:scale-105" style={{ objectPosition: m.p.focal }} />
                     </div>
                     <div className="md:col-span-4">
-                      <p className="font-serif italic text-clay text-xl">{["First", "Second", "Third"][n]} thought</p>
+                      <p className="font-hand text-clay text-lg">{["First", "Second", "Third"][n]} thought</p>
                       <h3 className="font-serif font-light text-4xl md:text-5xl mt-2">{m.p.name}</h3>
                       <p className="text-[10px] tracking-[.3em] uppercase text-ink/50 mt-2">{m.p.area} · {m.p.price}</p>
                       <p className="mt-6 text-ink/65 font-light leading-loose">{m.p.line}</p>

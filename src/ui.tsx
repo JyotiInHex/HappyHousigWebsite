@@ -42,7 +42,7 @@ export function NextStop({ to, eyebrow = "Continue the journey", title, img, blu
       <div className="relative h-full flex flex-col items-center justify-center text-center px-6">
         <p className="text-[11px] tracking-[.4em] uppercase mb-6">{eyebrow}</p>
         <h2 className="font-serif font-light text-5xl md:text-8xl">{title}</h2>
-        {blurb && <p className="font-serif italic text-2xl mt-6 text-bone/80">{blurb}</p>}
+        {blurb && <p className="font-hand text-xl md:text-2xl mt-6 text-bone/85">{blurb}</p>}
         <span className="mt-10 block h-px w-12 bg-bone transition-all duration-700 group-hover:w-32" />
       </div>
     </Link>
@@ -103,8 +103,11 @@ export function Layout() {
       <div id="bar" className="fixed top-0 inset-x-0 h-px bg-clay origin-left z-[60]" style={{ transform: "scaleX(0)" }} />
       <div key={"c" + loc.pathname} className="curtain" aria-hidden><span>HappyHousing</span></div>
 
+      <Link to="/" aria-label="HappyHousing home" className="fixed z-50 left-4 md:left-10 top-3 block rounded-full bg-white shadow-[0_6px_30px_rgba(0,0,0,.18)] size-16 md:size-20 overflow-hidden transition-transform duration-700 hover:scale-105">
+        <img src="/img/logo.png" alt="HappyHousing" className="size-full object-cover scale-[1.12]" />
+      </Link>
       <header className="fixed top-0 inset-x-0 z-50 grid grid-cols-3 items-center px-6 md:px-12 py-6 text-bone mix-blend-difference">
-        <Link to="/" className="font-serif text-2xl tracking-tight justify-self-start link-line">HappyHousing</Link>
+        <span aria-hidden />
         <p className="hidden md:block justify-self-center text-[11px] tracking-[.3em] uppercase opacity-70">
           {current ? <><span className="font-serif italic normal-case tracking-normal text-sm mr-2">{idx + 1} / 5</span>{current.short}</> : ""}
         </p>
@@ -133,7 +136,7 @@ export function Layout() {
               <span className="font-serif text-5xl md:text-7xl tracking-tight transition-transform duration-700 group-hover:translate-x-3">{j.label}</span>
             </Link>
           ))}
-          <p className="menu-item mt-12 ml-12 font-serif italic text-xl text-bone/50" style={{ transitionDelay: open ? "900ms" : "0ms" }}>{hover !== null ? journey[hover].blurb : "Take the journey in any order."}</p>
+          <p className="menu-item mt-12 ml-12 font-hand text-lg text-bone/55" style={{ transitionDelay: open ? "900ms" : "0ms" }}>{hover !== null ? journey[hover].blurb : "Take the journey in any order."}</p>
         </nav>
       </div>
 

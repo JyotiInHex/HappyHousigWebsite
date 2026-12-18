@@ -77,7 +77,7 @@ export default function Studio() {
       <section className="py-24 px-6 text-center bg-clay/10">
         <Reveal>
           <Eyebrow>Our Guwahati</Eyebrow>
-          <p className="font-serif italic font-light text-3xl md:text-5xl max-w-4xl mx-auto leading-snug">{areas.join("  ·  ")}</p>
+          <p className="font-hand text-3xl md:text-5xl max-w-4xl mx-auto leading-snug">{areas.join("  ·  ")}</p>
           <Link to="/journal" className="group inline-flex items-center gap-4 mt-12 text-[11px] tracking-[.3em] uppercase">Tell us which one is yours <span className="block h-px w-10 bg-ink transition-all duration-500 group-hover:w-20" /></Link>
         </Reveal>
       </section>
