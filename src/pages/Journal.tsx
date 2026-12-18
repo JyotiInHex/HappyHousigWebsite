@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Link, useSearchParams } from "react-router"
 import { properties, type Property } from "../data"
-import { Eyebrow, NextStop, Reveal } from "../ui"
+import { Eyebrow, NextStop, Reveal } from "../components"
 
 const prompts = [
   "Quiet mornings near the Brahmaputra",
