@@ -1,20 +1,22 @@
-import { Link, Outlet, ScrollRestoration, useLocation } from "react-router"
-import { journey } from "../../data/navigation"
-import { useParallaxScroll } from "../../hooks/useParallaxScroll"
-import { useSiteMenu } from "../../hooks/useSiteMenu"
+import { Link, Outlet, ScrollRestoration, useLocation } from "react-router";
+import { journey } from "../../data/navigation";
+import { useParallaxScroll } from "../../hooks/useParallaxScroll";
+import { useSiteMenu } from "../../hooks/useSiteMenu";
 
 export function SiteLayout() {
-  const location = useLocation()
-  const { open, setOpen, hoveredItem, setHoveredItem } = useSiteMenu(location.pathname)
+  const location = useLocation();
+  const { open, setOpen, hoveredItem, setHoveredItem } = useSiteMenu(
+    location.pathname,
+  );
 
-  useParallaxScroll(location.pathname)
+  useParallaxScroll(location.pathname);
 
   const currentIndex = journey.findIndex(
     (item) =>
       item.to === location.pathname ||
       (item.to === "/portfolio" && location.pathname.startsWith("/portfolio")),
-  )
-  const currentPage = journey[currentIndex]
+  );
+  const currentPage = journey[currentIndex];
 
   return (
     <div className="min-h-screen font-sans">
@@ -32,7 +34,11 @@ export function SiteLayout() {
         aria-label="HappyHousing home"
         className="fixed left-4 top-3 z-50 block size-16 overflow-hidden rounded-full bg-white shadow-[0_6px_30px_rgba(0,0,0,.18)] transition-transform duration-700 hover:scale-105 md:left-10 md:size-20"
       >
-        <img src="/img/logo.png" alt="HappyHousing" className="size-full scale-[1.12] object-cover" />
+        <img
+          src="/img/logo.png"
+          alt="HappyHousing"
+          className="size-full scale-[1.12] object-cover"
+        />
       </Link>
 
       <header className="fixed inset-x-0 top-0 z-50 grid grid-cols-3 items-center px-6 py-6 text-bone mix-blend-difference md:px-12">
@@ -103,11 +109,17 @@ export function SiteLayout() {
               onMouseEnter={() => setHoveredItem(index)}
               onClick={() => item.to === location.pathname && setOpen(false)}
               className={`menu-item group flex items-baseline gap-6 py-2 transition-opacity duration-500 md:py-3 ${
-                hoveredItem !== null && hoveredItem !== index ? "opacity-30" : ""
+                hoveredItem !== null && hoveredItem !== index
+                  ? "opacity-30"
+                  : ""
               }`}
-              style={{ transitionDelay: open ? `${350 + index * 90}ms` : "0ms" }}
+              style={{
+                transitionDelay: open ? `${350 + index * 90}ms` : "0ms",
+              }}
             >
-              <span className="w-6 font-serif text-lg italic text-clay">{index + 1}</span>
+              <span className="w-6 font-serif text-lg italic text-clay">
+                {index + 1}
+              </span>
               <span className="font-serif text-5xl tracking-tight transition-transform duration-700 group-hover:translate-x-3 md:text-7xl">
                 {item.label}
               </span>
@@ -117,7 +129,9 @@ export function SiteLayout() {
             className="menu-item ml-12 mt-12 font-hand text-lg text-bone/55"
             style={{ transitionDelay: open ? "900ms" : "0ms" }}
           >
-            {hoveredItem !== null ? journey[hoveredItem].blurb : "Take the journey in any order."}
+            {hoveredItem !== null
+              ? journey[hoveredItem].blurb
+              : "Take the journey in any order."}
           </p>
         </nav>
       </div>
@@ -131,7 +145,8 @@ export function SiteLayout() {
           <div className="md:col-span-5">
             <p className="font-serif text-4xl">HappyHousing</p>
             <p className="mt-3 max-w-sm font-serif text-xl italic text-bone/60">
-              A private collection of homes in Guwahati and the Brahmaputra valley.
+              A private collection of homes in Guwahati and the Brahmaputra
+              valley.
             </p>
           </div>
           <div className="space-y-4 text-[11px] tracking-[.3em] uppercase md:col-span-4">
@@ -160,5 +175,5 @@ export function SiteLayout() {
       </footer>
       <ScrollRestoration />
     </div>
-  )
+  );
 }
