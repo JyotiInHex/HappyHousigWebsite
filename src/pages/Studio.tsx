@@ -1,5 +1,5 @@
 import { Link } from "react-router"
-import { Eyebrow, NextStop, Reveal, Words } from "../ui"
+import { Eyebrow, NextStop, Reveal, Words } from "../components"
 
 const stats = [["2011", "The year we opened on Zoo Road"], ["140+", "Homes introduced, never listed"], ["9", "Neighbourhoods we know by heart"], ["1", "Curator on every conversation"]]
 const checks = [
