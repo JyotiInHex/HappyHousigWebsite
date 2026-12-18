@@ -162,7 +162,7 @@ export function Layout() {
   useEffect(() => {
     setOpen(false);
   }, [loc.pathname]);
-  
+
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
