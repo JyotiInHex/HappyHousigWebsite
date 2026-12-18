@@ -11,7 +11,6 @@ export function useLenisScroll(menuOpen: boolean) {
       anchors: true,
       lerp: 0.1,
       smoothWheel: true,
-      stopInertiaOnNavigate: true,
     })
 
     lenisRef.current = lenis
