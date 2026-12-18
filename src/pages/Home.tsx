@@ -1,7 +1,7 @@
 import { useRef, useState } from "react"
 import { Link } from "react-router"
 import { bySlug } from "../data"
-import { Eyebrow, NextStop, Reveal, Words } from "../ui"
+import { Eyebrow, NextStop, Reveal, Words } from "../components"
 
 const chapters = ["luit-terrace", "rongali-house", "uzanbazar-verandah"].map((s) => bySlug(s)!)
 const roman = ["I", "II", "III"]
