@@ -1,7 +1,7 @@
 import { useRef } from "react"
 import { Link } from "react-router"
 import { bySlug, collections } from "../data"
-import { Eyebrow, NextStop, Reveal } from "../ui"
+import { Eyebrow, NextStop, Reveal } from "../components"
 
 function Row({ title, note, slugs, idx }: (typeof collections)[number] & { idx: number }) {
   const ref = useRef<HTMLDivElement>(null)
