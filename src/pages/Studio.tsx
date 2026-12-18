@@ -1,5 +1,5 @@
 import { Link } from "react-router"
-import { Eyebrow, NextStop, Reveal } from "../ui"
+import { Eyebrow, NextStop, Reveal, Words } from "../ui"
 
 const stats = [["2011", "The year we opened on Zoo Road"], ["140+", "Homes introduced, never listed"], ["9", "Neighbourhoods we know by heart"], ["1", "Curator on every conversation"]]
 const checks = [
@@ -24,7 +24,7 @@ export default function Studio() {
         <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/10 to-ink/75" />
         <div className="relative h-full flex flex-col justify-end px-6 md:px-14 pb-20 fadeup">
           <Eyebrow light>5. The Studio</Eyebrow>
-          <h1 className="font-serif font-light text-6xl md:text-[9rem] leading-[.95] max-w-5xl">Small on purpose. <em className="text-bone/80">Local by birth.</em></h1>
+          <h1 className="font-serif font-light text-6xl md:text-[9rem] leading-[.95] max-w-5xl"><Words text="Small on purpose." em="Local by birth." emClass="text-bone/80" /></h1>
         </div>
       </section>
 

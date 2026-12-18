@@ -1,6 +1,6 @@
 import { Link, Navigate, useParams } from "react-router"
 import { bySlug, properties } from "../data"
-import { Eyebrow, NextStop, Reveal } from "../ui"
+import { Eyebrow, NextStop, Reveal, Words } from "../ui"
 
 export default function PropertyPage() {
   const { slug } = useParams()
@@ -18,7 +18,7 @@ export default function PropertyPage() {
         <div className="relative h-full flex flex-col justify-end px-6 md:px-14 pb-20 fadeup">
           <Link to="/portfolio" className="text-[11px] tracking-[.35em] uppercase opacity-70 hover:opacity-100 mb-8 w-fit">← The Portfolio</Link>
           <p className="text-[11px] tracking-[.4em] uppercase mb-4">{p.area}, Guwahati</p>
-          <h1 className="font-serif font-light text-6xl md:text-[9rem] leading-[.95]">{p.name}</h1>
+          <h1 className="font-serif font-light text-6xl md:text-[9rem] leading-[.95]"><Words text={p.name} /></h1>
         </div>
       </section>
 

@@ -1,7 +1,7 @@
 import { useRef, useState } from "react"
 import { Link } from "react-router"
 import { bySlug } from "../data"
-import { Eyebrow, NextStop, Reveal } from "../ui"
+import { Eyebrow, NextStop, Reveal, Words } from "../ui"
 
 const chapters = ["luit-terrace", "rongali-house", "uzanbazar-verandah"].map((s) => bySlug(s)!)
 const roman = ["I", "II", "III"]
@@ -77,7 +77,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/10 to-ink/70" />
         <div className="relative h-full flex flex-col justify-end px-6 md:px-14 pb-24 fadeup">
           <p className="text-[11px] tracking-[.4em] uppercase mb-6 opacity-80">Homes of Guwahati and the Brahmaputra valley</p>
-          <h1 className="font-serif font-light text-6xl md:text-[9rem] leading-[.95] max-w-5xl">Find the place <em className="text-bone/80">that finds you.</em></h1>
+          <h1 className="font-serif font-light text-6xl md:text-[9rem] leading-[.95] max-w-5xl"><Words text="Find the place" em="that finds you." emClass="text-bone/80" /></h1>
           <div className="mt-14 flex items-center gap-4 text-[10px] tracking-[.35em] uppercase">
             <span className="block w-px h-14 bg-bone/70 scrollline" /> Step inside
           </div>
