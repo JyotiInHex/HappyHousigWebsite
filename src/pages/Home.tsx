@@ -73,7 +73,7 @@ export default function Home() {
   return (
     <div>
       <section className="relative h-screen overflow-hidden text-bone">
-        <img src="/img/river.png" alt="" data-speed="-0.25" className="absolute inset-0 size-full object-cover drift" />
+        <img src="/img/river.png" alt="" data-speed="0.2" className="absolute -top-[15%] left-0 w-full h-[130%] object-cover drift" />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/10 to-ink/70" />
         <div className="relative h-full flex flex-col justify-end px-6 md:px-14 pb-24 fadeup">
           <p className="text-[11px] tracking-[.4em] uppercase mb-6 opacity-80">Homes of Guwahati and the Brahmaputra valley</p>

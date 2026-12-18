@@ -13,7 +13,7 @@ export default function PropertyPage() {
   return (
     <div>
       <section className="relative h-screen overflow-hidden text-bone">
-        <img src={p.img} alt={p.name} data-speed="-0.2" className="absolute inset-0 size-full object-cover drift" style={{ objectPosition: p.focal }} />
+        <img src={p.img} alt={p.name} data-speed="0.2" className="absolute -top-[15%] left-0 w-full h-[130%] object-cover drift" style={{ objectPosition: p.focal }} />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-transparent to-ink/70" />
         <div className="relative h-full flex flex-col justify-end px-6 md:px-14 pb-20 fadeup">
           <Link to="/portfolio" className="text-[11px] tracking-[.35em] uppercase opacity-70 hover:opacity-100 mb-8 w-fit">← The Portfolio</Link>

@@ -59,7 +59,7 @@ export default function Journal() {
   return (
     <div>
       <section className="min-h-screen relative flex flex-col justify-center px-6 md:px-14 pt-36 pb-20 text-bone overflow-hidden">
-        <img src="/img/hill.png" alt="" data-speed="-0.12" className="absolute inset-0 size-full object-cover" />
+        <img src="/img/hill.png" alt="" data-speed="0.2" className="absolute -top-[15%] left-0 w-full h-[130%] object-cover" />
         <div className="absolute inset-0 bg-ink/65" />
         <div className="relative max-w-5xl">
           <Eyebrow>3. The Curator's Journal</Eyebrow>
