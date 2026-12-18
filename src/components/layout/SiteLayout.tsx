@@ -1,7 +1,7 @@
-import { Link, Outlet, ScrollRestoration, useLocation } from "react-router"
-import { journey } from "../../data/navigation"
-import { useParallaxScroll } from "../../hooks/useParallaxScroll"
-import { useSiteMenu } from "../../hooks/useSiteMenu"
+import { Link, Outlet, ScrollRestoration, useLocation } from "react-router";
+import { journey } from "../../data/navigation";
+import { useParallaxScroll } from "../../hooks/useParallaxScroll";
+import { useSiteMenu } from "../../hooks/useSiteMenu";
 
 export function SiteLayout() {
   const location = useLocation();
@@ -9,7 +9,7 @@ export function SiteLayout() {
     location.pathname,
   );
 
-  useParallaxScroll(location.pathname)
+  useParallaxScroll(location.pathname);
 
   const currentIndex = journey.findIndex(
     (item) =>
