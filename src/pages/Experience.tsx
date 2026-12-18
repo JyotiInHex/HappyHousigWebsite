@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react"
 import { Link, useSearchParams } from "react-router"
 import { bySlug, properties } from "../data"
+import { downloadCalendarEvent } from "../utils/calendar"
 import { Eyebrow, NextStop, Reveal } from "../components"
 
 const slots = [
@@ -37,15 +38,14 @@ export default function Experience() {
 
   const ics = () => {
     if (!date || slot === null) return
-    const [h, m] = slots[slot].t.split(":").map(Number)
-    const s = new Date(date); s.setHours(h, m)
-    const e = new Date(s.getTime() + 90 * 60000)
-    const f = (d: Date) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z"
-    const body = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:${f(s)}\nDTEND:${f(e)}\nSUMMARY:Private viewing: ${p.name}\nLOCATION:${p.place}\nEND:VEVENT\nEND:VCALENDAR`
-    const a = document.createElement("a")
-    a.href = URL.createObjectURL(new Blob([body], { type: "text/calendar" }))
-    a.download = `${p.slug}-viewing.ics`
-    a.click()
+
+    downloadCalendarEvent({
+      title: `Private viewing: ${p.name}`,
+      location: p.place,
+      date,
+      startTime: slots[slot].t,
+      filename: `${p.slug}-viewing.ics`,
+    })
   }
 
   if (done && date && slot !== null)
