@@ -2,7 +2,7 @@ import React from "react";
 import { DEFAULT_NAV_ITEMS, journey } from "@/data/navigation";
 import { useSiteMenu } from "@/hooks/useSiteMenu";
 import { Link } from "react-router";
-import LogoContent from "../custom/LogoContent";
+import logoImg from "/img/logo.png"
 
 const HeaderLayout = () => {
   const { open, setOpen, hoveredItem, setHoveredItem } = useSiteMenu(
@@ -24,7 +24,7 @@ const HeaderLayout = () => {
           className="group  z-50 bg-white flex w-14 h-14 rounded-2xl overflow-hidden"
         >
           <img
-            src="/img/logo.png"
+            src={logoImg}
             alt="HappyHousing"
             className="size-14 shrink-0 object-contain pointer-events-none select-none"
           />
