@@ -12,8 +12,6 @@ export function SiteLayout() {
   const location = useLocation();
   const menu = useSiteMenu(location.pathname);
 
-  console.log(menu.open ? "on" : "off");
-
   useLenisScroll(menu.open);
   useParallaxScroll(location.pathname);
 
