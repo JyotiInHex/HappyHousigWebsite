@@ -1,9 +1,9 @@
-import { useEffect, useRef } from "react"
-import Lenis from "lenis"
-import "lenis/dist/lenis.css"
+import { useEffect, useRef } from "react";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 
 export function useLenisScroll(menuOpen: boolean) {
-  const lenisRef = useRef<Lenis | null>(null)
+  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -11,18 +11,34 @@ export function useLenisScroll(menuOpen: boolean) {
       anchors: true,
       lerp: 0.1,
       smoothWheel: true,
-    })
+    });
 
-    lenisRef.current = lenis
+    lenisRef.current = lenis;
 
     return () => {
-      lenis.destroy()
-      lenisRef.current = null
-    }
-  }, [])
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
-    if (menuOpen) lenisRef.current?.stop()
-    else lenisRef.current?.start()
-  }, [menuOpen])
+    const html = document.documentElement;
+    const body = document.body;
+
+    if (menuOpen) {
+
+      console.log("open")
+
+      lenisRef.current?.stop();
+      body.style.overflow = "hidden";
+      html.style.overscrollBehavior = "none"
+    } else {
+
+      console.log("close")
+
+      lenisRef.current?.start()
+      body.style.overflow = "";
+      html.style.overscrollBehavior = ""
+    };
+  }, [menuOpen]);
 }

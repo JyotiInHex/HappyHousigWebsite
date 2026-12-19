@@ -6,12 +6,15 @@ import { useSiteMenu } from "../../hooks/useSiteMenu";
 import HeaderLayout from "./HeaderLayout";
 import FooterLayout from "./FooterLayout";
 import { LandingLoader } from "../custom/LandingPreloader";
+import { useState } from "react";
 
 export function SiteLayout() {
   const location = useLocation();
-  const { open } = useSiteMenu(location.pathname);
+  const menu = useSiteMenu(location.pathname);
 
-  useLenisScroll(open);
+  console.log(menu.open ? "on" : "off");
+
+  useLenisScroll(menu.open);
   useParallaxScroll(location.pathname);
 
   const currentIndex = journey.findIndex(
@@ -22,9 +25,9 @@ export function SiteLayout() {
 
   return (
     <main className="min-h-screen font-sans">
-      <LandingLoader/>
+      <LandingLoader />
 
-      <HeaderLayout currentIndex={currentIndex} />
+      <HeaderLayout />
 
       <section key={location.pathname} className="page-in" aria-label="Main">
         <Outlet />

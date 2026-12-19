@@ -1,7 +1,6 @@
 export const LOADING_CONFIG = {
   heroSrc: "/img/river.png",
 
-  // clip-path shapes: inset(top right bottom left)
   mobile: {
     frameStart: "inset(10% 10% 10% 10% round 20px)",
     frameWindow: "inset(30% 10% 30% 10% round 20px)",
