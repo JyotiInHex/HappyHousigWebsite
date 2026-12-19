@@ -26,16 +26,10 @@ export function useLenisScroll(menuOpen: boolean) {
     const body = document.body;
 
     if (menuOpen) {
-
-      console.log("open")
-
       lenisRef.current?.stop();
       body.style.overflow = "hidden";
       html.style.overscrollBehavior = "none"
     } else {
-
-      console.log("close")
-
       lenisRef.current?.start()
       body.style.overflow = "";
       html.style.overscrollBehavior = ""

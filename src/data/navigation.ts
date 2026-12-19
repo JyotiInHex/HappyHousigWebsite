@@ -38,7 +38,7 @@ export const journey: JourneyItem[] = [
   },
 ];
 
-const DEFAULT_NAV_ITEMS: JourneyItem[] = [
+export const DEFAULT_NAV_ITEMS: JourneyItem[] = [
   {
     to: "/collection",
     label: "The Collection",

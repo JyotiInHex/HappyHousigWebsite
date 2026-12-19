@@ -1,5 +1,5 @@
 import React from "react";
-import { journey } from "@/data/navigation";
+import { DEFAULT_NAV_ITEMS, journey } from "@/data/navigation";
 import { useSiteMenu } from "@/hooks/useSiteMenu";
 import { Link } from "react-router";
 import LogoContent from "../custom/LogoContent";
@@ -72,7 +72,7 @@ const HeaderLayout = () => {
           className="relative flex h-full flex-col justify-center px-8 md:px-24 bg-white rounded-2xl"
           onMouseLeave={() => setHoveredItem(null)}
         >
-          {journey.map((item, index) => (
+          {DEFAULT_NAV_ITEMS.map((item, index) => (
             <Link
               key={item.to}
               to={item.to}
@@ -111,7 +111,7 @@ const HeaderLayout = () => {
         </nav>
 
         <div className="hidden md:block relative overflow-hidden rounded-2xl">
-          {journey.map((item, index) => (
+          {DEFAULT_NAV_ITEMS.map((item, index) => (
             <img
               key={item.to}
               src={item.img}
