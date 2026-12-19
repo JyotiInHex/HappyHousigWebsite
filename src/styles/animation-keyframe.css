@@ -1,0 +1,58 @@
+@keyframes wordup {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes drift {
+  from {
+    scale: 1.08;
+    translate: -1% 0;
+  }
+  to {
+    scale: 1.16;
+    translate: 1% 0;
+  }
+}
+
+@keyframes shim {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+@keyframes fadeup {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes scrollline {
+  0% {
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+@keyframes pagein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

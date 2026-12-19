@@ -1,6 +1,6 @@
 import { Link, Navigate, useParams } from "react-router"
 import { bySlug, properties } from "../data"
-import { Eyebrow, NextStop, Reveal, Words } from "../ui"
+import { Eyebrow, NextStop, Reveal, Words } from "../components"
 
 export default function PropertyPage() {
   const { slug } = useParams()
