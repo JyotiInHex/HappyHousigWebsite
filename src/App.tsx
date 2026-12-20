@@ -6,6 +6,7 @@ import PropertyPage from "./pages/Property"
 import Journal from "./pages/Journal"
 import Experience from "./pages/Experience"
 import Studio from "./pages/Studio"
+import Privacy from "./pages/Privacy"
 
 const router = createBrowserRouter([
   {
@@ -18,6 +19,7 @@ const router = createBrowserRouter([
       { path: "journal", Component: Journal },
       { path: "experience", Component: Experience },
       { path: "studio", Component: Studio },
+      { path: "privacy", Component: Privacy },
       { path: "*", Component: Home },
     ],
   },
