@@ -147,7 +147,7 @@ export default function Experience() {
             <div className="mt-8 space-y-4 border-t border-ink/15 pt-6">
               <label className="flex items-start gap-3 text-sm leading-relaxed">
                 <input type="checkbox" checked={callConsent} onChange={(e) => setCallConsent(e.target.checked)} className="mt-1 size-4 shrink-0 accent-clay" />
-                <span>I agree that Happy Housing may call me on this number solely to confirm and coordinate this private viewing. If you do not select this, we will not call you.</span>
+                <span>Optional: Happy Housing may call this number solely to confirm and coordinate this private viewing. If you do not select this, we will not call you.</span>
               </label>
               <label className="flex items-start gap-3 text-sm leading-relaxed">
                 <input type="checkbox" checked={whatsAppConsent} onChange={(e) => setWhatsAppConsent(e.target.checked)} className="mt-1 size-4 shrink-0 accent-clay" />
