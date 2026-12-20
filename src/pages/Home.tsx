@@ -1,37 +1,50 @@
-import { useRef, useState } from "react";
 import { Link } from "react-router";
 import { bySlug } from "../data";
 import { Eyebrow, NextStop, Reveal, Words } from "../components";
 
-const chapters = ["luit-terrace", "rongali-house", "uzanbazar-verandah"].map(
-  (s) => bySlug(s)!,
+const featuredHomes = ["luit-terrace", "rongali-house", "uzanbazar-verandah"].map(
+  (slug) => bySlug(slug)!,
 );
-const roman = ["I", "II", "III"];
 
-const styles = [
+const services = [
   {
-    k: "Muga & Cane",
-    f: "none",
-    tint: "rgba(244,239,231,0)",
-    cap: "Golden muga silk, handwoven cane, warm teak. Mornings that move slowly.",
+    number: "01",
+    name: "PropGPT",
+    description:
+      "A guided housing assistant that helps you clarify what you need, understand your options and make better-informed decisions.",
+    note: "Guidance, without the pressure",
   },
   {
-    k: "Monsoon Study",
-    f: "saturate(.75) brightness(.62) sepia(.5) hue-rotate(-12deg)",
-    tint: "rgba(70,34,20,.35)",
-    cap: "Dark timber, brass lamps, rain at the glass. A room built for long evenings and low music.",
+    number: "02",
+    name: "Search & Transaction",
+    description:
+      "Discover relevant homes, compare your shortlist and move towards enquiries and visits when you are ready.",
+    note: "Your search, at your pace",
   },
   {
-    k: "Tea Garden",
-    f: "hue-rotate(40deg) saturate(.8) brightness(.95)",
-    tint: "rgba(90,110,80,.22)",
-    cap: "Greens from the estate, honed stone, air you can almost taste.",
+    number: "03",
+    name: "Housing Locker",
+    description:
+      "A dedicated place for important housing documents and records, organised around the decisions and milestones that matter.",
+    note: "Your housing life, in one place",
+  },
+];
+
+const steps = [
+  {
+    number: "01",
+    title: "Tell us what matters",
+    text: "Start with your needs, priorities and the kind of life you want your next home to support.",
   },
   {
-    k: "Gamosa White",
-    f: "grayscale(.9) brightness(1.12) contrast(.9)",
-    tint: "rgba(255,255,255,.2)",
-    cap: "Pale walls, a single line of red, and nothing that asks for your attention.",
+    number: "02",
+    title: "Explore with clarity",
+    text: "Review relevant options and keep your shortlist organised as you compare what feels right.",
+  },
+  {
+    number: "03",
+    title: "Connect when you choose",
+    text: "You decide when to enquire, share your details or take the next step. No surprise introductions.",
   },
 ];
 
@@ -140,120 +153,203 @@ function Imagine() {
 export default function Home() {
   return (
     <div>
-      <section className="relative h-screen overflow-hidden text-bone">
+      <section className="relative min-h-[88svh] overflow-hidden text-bone">
         <img
           src="/img/river.webp"
           alt=""
           data-speed="0.2"
-          className="absolute -top-[15%] left-0 w-full h-[130%] object-cover drift"
+          className="absolute -top-[15%] left-0 h-[130%] w-full object-cover drift"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/10 to-ink/70" />
-        <div className="relative h-full flex flex-col justify-end px-6 md:px-14 pb-24 fadeup">
-          <p className="text-[11px] tracking-[.4em] uppercase mb-6 opacity-80">
-            Homes of Guwahati and the Brahmaputra valley
-          </p>
-          <h1 className="font-serif font-light text-6xl md:text-[9rem] leading-[.95] max-w-5xl">
-            <Words
-              text="Find the place"
-              em="that finds you."
-              emClass="text-bone/80"
-            />
-          </h1>
-          <div className="mt-14 flex items-center gap-4 text-[10px] tracking-[.35em] uppercase">
-            <span className="block w-px h-14 bg-bone/70 scrollline" /> Step
-            inside
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/45 via-ink/20 to-ink/80" />
+        <div className="relative mx-auto flex min-h-[88svh] max-w-[1600px] flex-col justify-end px-6 pb-20 pt-36 md:px-14 md:pb-28">
+          <Reveal>
+            <p className="mb-6 text-[11px] uppercase tracking-[.4em] text-bone/80">
+              A more considered way to find and manage a home
+            </p>
+            <h1 className="max-w-6xl font-serif text-6xl font-light leading-[.95] md:text-[8.5rem]">
+              <Words text="Find your home." em="Not unwanted calls." emClass="text-bone/75" />
+            </h1>
+            <p className="mt-8 max-w-xl text-base font-light leading-relaxed text-bone/75 md:text-lg">
+              Discover, decide and move forward with more clarity — while
+              staying in control of your information and every conversation.
+            </p>
+            <div className="mt-10 flex flex-wrap items-center gap-7">
+              <Link
+                to="/portfolio"
+                className="group inline-flex items-center gap-4 border border-bone/70 px-6 py-4 text-[10px] uppercase tracking-[.3em] transition-colors hover:bg-bone hover:text-ink"
+              >
+                Explore homes
+                <span className="h-px w-8 bg-current transition-all group-hover:w-14" />
+              </Link>
+              <a
+                href="#services"
+                className="text-[10px] uppercase tracking-[.3em] text-bone/75 transition-colors hover:text-bone"
+              >
+                Discover the platform ↓
+              </a>
+            </div>
+          </Reveal>
+          <div className="mt-20 flex items-center gap-4 text-[10px] uppercase tracking-[.35em] text-bone/65">
+            <span className="scrollline block h-12 w-px bg-bone/70" />
+            Built around your choices
           </div>
         </div>
       </section>
 
-      <section className="py-40 md:py-64 px-6 text-center">
+      <section className="px-6 py-28 text-center md:px-10 md:py-44">
         <Reveal>
-          <p className="font-serif font-light text-3xl md:text-6xl leading-[1.2] max-w-4xl mx-auto">
-            We do not list properties. We{" "}
-            <em className="text-clay">introduce</em> you to houses, one at a
-            time, the way you'd introduce a friend.
+          <Eyebrow>Home, on your terms</Eyebrow>
+          <h2 className="mx-auto max-w-5xl font-serif text-4xl font-light leading-[1.12] md:text-7xl">
+            Finding a home should feel like a <em className="text-clay">decision</em>,
+            not a sales process.
+          </h2>
+          <p className="mx-auto mt-8 max-w-2xl text-base font-light leading-loose text-ink/65">
+            HappyHousing brings the key parts of your housing journey together.
+            Get useful guidance, explore homes and keep your important records
+            organised — with control over when and how you are contacted.
           </p>
         </Reveal>
       </section>
 
-      {chapters.map((c, n) => (
-        <section key={c.slug}>
-          <div className="relative h-[110vh] overflow-hidden">
-            <img
-              src={c.img}
-              alt={c.name}
-              data-speed="0.18"
-              className="absolute -top-[15%] w-full h-[130%] object-cover"
-              style={{ objectPosition: c.focal }}
-            />
-            <div className="absolute inset-0 bg-ink/25" />
-            <div
-              className={`absolute inset-0 flex flex-col justify-center px-6 md:px-20 text-bone ${n % 2 ? "items-end text-right" : ""}`}
-            >
-              <Reveal>
-                <p className="text-[11px] tracking-[.4em] uppercase mb-6">
-                  Chapter {roman[n]} · {c.area}, Guwahati
-                </p>
-                <h2 className="font-serif font-light text-6xl md:text-9xl">
-                  {c.name}
-                </h2>
-              </Reveal>
+      <section id="services" className="bg-ink px-6 py-28 text-bone md:px-14 md:py-40">
+        <div className="mx-auto max-w-7xl">
+          <Reveal>
+            <Eyebrow light>One connected housing platform</Eyebrow>
+            <div className="grid gap-8 md:grid-cols-12 md:items-end">
+              <h2 className="font-serif text-5xl font-light leading-[1.05] md:col-span-7 md:text-7xl">
+                Three services.
+                <br />
+                <em className="text-bone/55">One calmer journey.</em>
+              </h2>
+              <p className="max-w-md font-light leading-relaxed text-bone/60 md:col-span-4 md:col-start-9">
+                From the first question to the important paperwork, the
+                experience is designed to keep your next step clear and yours
+                to choose.
+              </p>
             </div>
-          </div>
-          <div className="px-6 md:px-20 py-32 md:py-44 grid md:grid-cols-12 gap-10 max-w-7xl mx-auto">
-            <Reveal
-              className={`md:col-span-6 ${n % 2 ? "md:col-start-7" : "md:col-start-2"}`}
-            >
-              <p className="font-serif italic text-4xl md:text-5xl font-light leading-tight">
-                {c.line}
-              </p>
-            </Reveal>
-            <Reveal
-              delay={200}
-              className={`md:col-span-4 ${n % 2 ? "md:col-start-2 md:row-start-1" : "md:col-start-8"} md:pt-4`}
-            >
-              <p className="text-ink/65 font-light leading-loose">
-                {c.story.split(". ")[0]}.
-              </p>
-              <p className="mt-8 text-[11px] tracking-[.3em] uppercase text-clay">
-                {c.beds} rooms · {c.kind}
-              </p>
-              <Link
-                to={`/portfolio/${c.slug}`}
-                className="group inline-flex items-center gap-4 mt-8 text-[11px] tracking-[.3em] uppercase"
-              >
-                Enter the house{" "}
-                <span className="block h-px w-10 bg-ink transition-all duration-500 group-hover:w-20" />
-              </Link>
-            </Reveal>
-          </div>
-        </section>
-      ))}
+          </Reveal>
 
-      <Imagine />
+          <div className="mt-16 grid border-t border-bone/20 md:grid-cols-3">
+            {services.map((service) => (
+              <Reveal key={service.number} className="border-b border-bone/20 py-9 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0 md:last:pr-0">
+                <p className="text-[10px] tracking-[.3em] text-clay">{service.number}</p>
+                <h3 className="mt-12 font-serif text-4xl font-light md:text-5xl">
+                  {service.name}
+                </h3>
+                <p className="mt-6 min-h-28 max-w-sm font-light leading-relaxed text-bone/60">
+                  {service.description}
+                </p>
+                <p className="mt-8 text-[10px] uppercase tracking-[.25em] text-bone/80">
+                  {service.note}
+                </p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      <section className="py-32 md:py-48 px-6 text-center">
-        <Reveal>
-          <Eyebrow>Chapter V · Your curator</Eyebrow>
-          <h2 className="font-serif font-light text-4xl md:text-7xl leading-tight max-w-4xl mx-auto">
-            Every journey begins with a <em>conversation,</em> not a filter.
-          </h2>
-          <p className="mt-8 text-ink/65 font-light leading-loose max-w-xl mx-auto">
-            Tell us how you want mornings to feel in Guwahati. Your curator will
-            answer with no more than three houses.
-          </p>
-          <Link
-            to="/journal"
-            className="group inline-flex items-center gap-4 mt-10 text-[11px] tracking-[.3em] uppercase"
-          >
-            Open the journal{" "}
-            <span className="block h-px w-10 bg-ink transition-all duration-500 group-hover:w-20" />
-          </Link>
-        </Reveal>
+      <section className="px-6 py-28 md:px-14 md:py-40">
+        <div className="mx-auto max-w-7xl">
+          <Reveal>
+            <Eyebrow>The journey</Eyebrow>
+            <h2 className="max-w-4xl font-serif text-5xl font-light leading-[1.05] md:text-7xl">
+              Clear steps.
+              <br />
+              <em className="text-clay">Your pace.</em>
+            </h2>
+          </Reveal>
+          <div className="mt-16 grid gap-10 border-t border-ink/15 pt-8 md:grid-cols-3 md:gap-12">
+            {steps.map((step) => (
+              <Reveal key={step.number}>
+                <p className="text-[10px] tracking-[.3em] text-clay">{step.number}</p>
+                <h3 className="mt-8 font-serif text-3xl font-light md:text-4xl">
+                  {step.title}
+                </h3>
+                <p className="mt-5 max-w-sm font-light leading-relaxed text-ink/60">
+                  {step.text}
+                </p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#e9e2d8] px-6 py-28 md:px-14 md:py-40">
+        <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-12 md:items-center">
+          <Reveal className="md:col-span-5">
+            <Eyebrow>Your information. Your choice.</Eyebrow>
+            <h2 className="font-serif text-5xl font-light leading-[1.05] md:text-7xl">
+              Your details stay <em className="text-clay">yours.</em>
+            </h2>
+          </Reveal>
+          <Reveal className="md:col-span-5 md:col-start-8">
+            <p className="text-lg font-light leading-relaxed text-ink/75">
+              Looking for a home should not mean giving up your privacy. HappyHousing
+              is being shaped around clear consent and controlled enquiries, so
+              you can decide when to share your contact details and when to
+              start a conversation.
+            </p>
+            <p className="mt-6 text-sm font-light leading-relaxed text-ink/55">
+              No invented urgency. No assumption that every search is permission
+              to call.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="px-6 py-28 md:px-14 md:py-40">
+        <div className="mx-auto max-w-7xl">
+          <Reveal className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <Eyebrow>A considered place to begin</Eyebrow>
+              <h2 className="font-serif text-5xl font-light md:text-7xl">
+                Homes worth <em className="text-clay">discovering.</em>
+              </h2>
+            </div>
+            <Link
+              to="/portfolio"
+              className="group inline-flex w-fit items-center gap-4 text-[10px] uppercase tracking-[.3em]"
+            >
+              View all homes
+              <span className="h-px w-10 bg-ink transition-all group-hover:w-16" />
+            </Link>
+          </Reveal>
+
+          <div className="grid gap-8 md:grid-cols-3">
+            {featuredHomes.map((home, index) => (
+              <Reveal key={home.slug} delay={index * 100}>
+                <Link to={`/portfolio/${home.slug}`} className="group block">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-ink/10">
+                    <img
+                      src={home.img}
+                      alt={home.name}
+                      className="size-full object-cover transition-transform duration-[1800ms] ease-out group-hover:scale-105"
+                      style={{ objectPosition: home.focal }}
+                    />
+                    <span className="absolute bottom-5 left-5 bg-ink/70 px-3 py-2 text-[9px] uppercase tracking-[.25em] text-bone">
+                      {home.area}
+                    </span>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4 border-b border-ink/20 py-5">
+                    <h3 className="font-serif text-3xl font-light">{home.name}</h3>
+                    <span className="text-[9px] uppercase tracking-[.2em] text-clay">
+                      View home ↗
+                    </span>
+                  </div>
+                  <p className="mt-3 text-sm font-light text-ink/55">{home.kind}</p>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
       </section>
 
       <NextStop
         to="/portfolio"
+        eyebrow="Start with what matters to you"
+        title="Find your next home"
+        img="/img/khanapara.webp"
+        blurb="Explore the collection at your own pace."
         title="The Portfolio"
         img="/img/khanapara.webp"
         blurb="Six houses, three collections, one slow afternoon."

@@ -1,9 +1,24 @@
+import { useEffect, useState } from "react"
 import { Link, Navigate, useParams } from "react-router"
 import { bySlug, properties } from "../data"
 import { Eyebrow, NextStop, Reveal, Words } from "../components"
+import { isPropertySaved, SAVED_PROPERTIES_EVENT, toggleSavedProperty } from "../utils/savedProperties"
 
 export default function PropertyPage() {
   const { slug } = useParams()
+  const [saved, setSaved] = useState(() => isPropertySaved(slug ?? ""))
+
+  useEffect(() => {
+    setSaved(isPropertySaved(slug ?? ""))
+    const syncSaved = () => setSaved(isPropertySaved(slug ?? ""))
+    window.addEventListener(SAVED_PROPERTIES_EVENT, syncSaved)
+    window.addEventListener("storage", syncSaved)
+    return () => {
+      window.removeEventListener(SAVED_PROPERTIES_EVENT, syncSaved)
+      window.removeEventListener("storage", syncSaved)
+    }
+  }, [slug])
+
   const p = bySlug(slug ?? "")
   if (!p) return <Navigate to="/portfolio" replace />
   const next = properties[(properties.indexOf(p) + 1) % properties.length]
@@ -16,7 +31,12 @@ export default function PropertyPage() {
         <img src={p.img} alt={p.name} data-speed="0.2" className="absolute -top-[15%] left-0 w-full h-[130%] object-cover drift" style={{ objectPosition: p.focal }} />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-transparent to-ink/70" />
         <div className="relative h-full flex flex-col justify-end px-6 md:px-14 pb-20 fadeup">
-          <Link to="/portfolio" className="text-[11px] tracking-[.35em] uppercase opacity-70 hover:opacity-100 mb-8 w-fit">← The Portfolio</Link>
+          <div className="flex flex-wrap items-center gap-6 mb-8">
+            <Link to="/portfolio" className="text-[11px] tracking-[.35em] uppercase opacity-70 hover:opacity-100 w-fit">← The Portfolio</Link>
+            <button type="button" onClick={() => setSaved(toggleSavedProperty(p.slug).includes(p.slug))} aria-pressed={saved} className="border border-bone/60 px-4 py-2 text-[10px] tracking-[.25em] uppercase hover:bg-bone hover:text-ink transition-colors">
+              {saved ? "♥ Saved to your homes" : "♡ Save this home"}
+            </button>
+          </div>
           <p className="text-[11px] tracking-[.4em] uppercase mb-4">{p.area}, Guwahati</p>
           <h1 className="font-serif font-light text-6xl md:text-[9rem] leading-[.95]"><Words text={p.name} /></h1>
         </div>
