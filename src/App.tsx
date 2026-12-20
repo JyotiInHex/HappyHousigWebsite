@@ -8,6 +8,7 @@ import Experience from "./pages/Experience"
 import Studio from "./pages/Studio"
 import Privacy from "./pages/Privacy"
 import PropGPT from "./pages/PropGPT"
+import Locker from "./pages/Locker"
 
 const router = createBrowserRouter([
   {
@@ -18,6 +19,7 @@ const router = createBrowserRouter([
       { path: "portfolio", Component: Portfolio },
       { path: "portfolio/:slug", Component: PropertyPage },
       { path: "propgpt", Component: PropGPT },
+      { path: "locker", Component: Locker },
       { path: "journal", Component: Journal },
       { path: "experience", Component: Experience },
       { path: "studio", Component: Studio },
