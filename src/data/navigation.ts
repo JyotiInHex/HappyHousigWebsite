@@ -23,6 +23,13 @@ export const journey: JourneyItem[] = [
     img: "/img/studio.webp",
   },
   {
+    to: "/locker",
+    label: "Housing Locker",
+    short: "Locker",
+    blurb: "Keep your important home documents organised, with sharing on your terms.",
+    img: "/img/heritage.webp",
+  },
+  {
     to: "/journal",
     label: "The Curator's Journal",
     short: "Journal",
@@ -73,6 +80,13 @@ export const DEFAULT_NAV_ITEMS: JourneyItem[] = [
     short: "PropGPT",
     blurb: "Describe your next home and discover considered matches.",
     img: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=80",
+  },
+  {
+    to: "/locker",
+    label: "Housing Locker",
+    short: "Locker",
+    blurb: "Organise home documents and decide when to share them.",
+    img: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1600&q=80",
   },
   {
     to: "/journal",
