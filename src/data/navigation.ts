@@ -36,6 +36,13 @@ export const journey: JourneyItem[] = [
     blurb: "Meet the people who will walk with you.",
     img: "/img/studio.png",
   },
+  {
+    to: "/privacy",
+    label: "Contact & Privacy",
+    short: "Privacy",
+    blurb: "Choose how and when we may contact you.",
+    img: "/img/heritage.png",
+  },
 ];
 
 export const DEFAULT_NAV_ITEMS: JourneyItem[] = [
@@ -73,5 +80,12 @@ export const DEFAULT_NAV_ITEMS: JourneyItem[] = [
     short: "Studio",
     blurb: "Practice, ethos, and leadership.",
     img: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1600&q=80",
+  },
+  {
+    to: "/privacy",
+    label: "Contact & Privacy",
+    short: "Privacy",
+    blurb: "Choose how and when we may contact you.",
+    img: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1600&q=80",
   },
 ];

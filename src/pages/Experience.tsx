@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router"
 import { bySlug, properties } from "../data"
 import { downloadCalendarEvent } from "../utils/calendar"
 import { Eyebrow, NextStop, Reveal } from "../components"
+import { readContactPreferences, saveContactPreferences } from "../utils/contactPreferences"
 
 const slots = [
   { t: "09:00", n: "First light", note: "Mist, birdsong, empty rooms" },
@@ -26,6 +27,9 @@ export default function Experience() {
   const [guests, setGuests] = useState(2)
   const [extras, setExtras] = useState<string[]>(["Assam tea on arrival"])
   const [done, setDone] = useState(false)
+  const [callConsent, setCallConsent] = useState(false)
+  const [whatsAppConsent, setWhatsAppConsent] = useState(false)
+  const [updatesConsent, setUpdatesConsent] = useState(() => readContactPreferences().propertyUpdates)
 
   const p = bySlug(slug)!
   const first = new Date(month.getFullYear(), month.getMonth(), 1)
@@ -34,7 +38,18 @@ export default function Experience() {
   // Concept: Sundays are private for the team; a few days are deterministically "taken".
   const closed = (d: Date) => d < today || d.getDay() === 0 || (d.getDate() * 7 + d.getMonth()) % 11 === 0
   const canPrev = month > new Date(today.getFullYear(), today.getMonth(), 1)
-  const ready = date && slot !== null && name.trim() && phone.trim().length >= 8
+  const needsPhone = callConsent || whatsAppConsent || updatesConsent
+  const ready = Boolean(date && slot !== null && name.trim() && (!needsPhone || phone.trim().length >= 8))
+
+  const submitViewingRequest = () => {
+    if (!ready || !date || slot === null) return;
+    saveContactPreferences({
+      viewingCall: callConsent,
+      viewingWhatsApp: whatsAppConsent,
+      propertyUpdates: updatesConsent,
+    });
+    setDone(true);
+  };
 
   const ics = () => {
     if (!date || slot === null) return
@@ -55,9 +70,9 @@ export default function Experience() {
           <img src={p.img} alt="" className="absolute inset-0 size-full object-cover drift" style={{ objectPosition: p.focal }} />
           <div className="absolute inset-0 bg-ink/60" />
           <div className="relative max-w-2xl fadeup">
-            <Eyebrow light>You are expected</Eyebrow>
+            <Eyebrow light>Your choices are noted</Eyebrow>
             <h1 className="font-serif font-light text-5xl md:text-8xl">Until then, {name.split(" ")[0]}.</h1>
-            <p className="font-serif italic text-2xl md:text-3xl mt-8 text-bone/85 leading-snug">{p.name}, {date.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })} at {slots[slot].t}, {slots[slot].n.toLowerCase()}. Your curator will call on {phone} to confirm and share directions.</p>
+            <p className="font-serif italic text-2xl md:text-3xl mt-8 text-bone/85 leading-snug">{p.name}, {date.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })} at {slots[slot].t}, {slots[slot].n.toLowerCase()}. Your contact choices: {callConsent ? "phone call" : "no phone calls"}{whatsAppConsent ? ", WhatsApp for this viewing" : ""}{updatesConsent ? ", occasional property updates" : ""}. This prototype keeps your request in this browser only; it has not been sent to the Happy Housing team.</p>
             <div className="mt-12 flex flex-wrap gap-4 justify-center text-[11px] tracking-[.3em] uppercase">
               <button onClick={ics} className="bg-bone text-ink px-8 py-4 hover:bg-clay hover:text-bone transition-colors">Add to calendar</button>
               <Link to="/portfolio" className="border border-bone/60 px-8 py-4 hover:bg-bone/10 transition-colors">Keep wandering</Link>
@@ -126,8 +141,23 @@ export default function Experience() {
             <div className="grid sm:grid-cols-2 gap-8">
               <label className="block"><span className="text-[10px] tracking-[.3em] uppercase text-ink/45">Your name</span>
                 <input value={name} onChange={(e) => setName(e.target.value)} className="mt-1 w-full bg-transparent border-b border-ink/30 focus:border-ink outline-none py-2 font-serif text-2xl" /></label>
-              <label className="block"><span className="text-[10px] tracking-[.3em] uppercase text-ink/45">Mobile</span>
+              <label className="block"><span className="text-[10px] tracking-[.3em] uppercase text-ink/45">Mobile <span className="normal-case tracking-normal">(optional)</span></span>
                 <input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" placeholder="+91" className="mt-1 w-full bg-transparent border-b border-ink/30 focus:border-ink outline-none py-2 font-serif text-2xl" /></label>
+            </div>
+            <div className="mt-8 space-y-4 border-t border-ink/15 pt-6">
+              <label className="flex items-start gap-3 text-sm leading-relaxed">
+                <input type="checkbox" checked={callConsent} onChange={(e) => setCallConsent(e.target.checked)} className="mt-1 size-4 shrink-0 accent-clay" />
+                <span>Optional: Happy Housing may call this number solely to confirm and coordinate this private viewing. If you do not select this, we will not call you.</span>
+              </label>
+              <label className="flex items-start gap-3 text-sm leading-relaxed">
+                <input type="checkbox" checked={whatsAppConsent} onChange={(e) => setWhatsAppConsent(e.target.checked)} className="mt-1 size-4 shrink-0 accent-clay" />
+                <span>Optional: Happy Housing may send WhatsApp messages about this viewing. A mobile number is needed.</span>
+              </label>
+              <label className="flex items-start gap-3 text-sm leading-relaxed">
+                <input type="checkbox" checked={updatesConsent} onChange={(e) => setUpdatesConsent(e.target.checked)} className="mt-1 size-4 shrink-0 accent-clay" />
+                <span>Optional: send occasional property updates to my mobile number. I can withdraw this permission at any time.</span>
+              </label>
+              <Link to="/privacy" className="inline-block text-[10px] tracking-[.2em] uppercase text-clay underline underline-offset-4">Manage contact and privacy preferences</Link>
             </div>
             <div className="mt-8 flex items-center gap-6">
               <span className="text-[10px] tracking-[.3em] uppercase text-ink/45">Guests</span>
@@ -156,8 +186,8 @@ export default function Experience() {
               <p className="font-serif italic text-2xl mt-6 min-h-16">
                 {date ? `${date.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}${slot !== null ? `, ${slots[slot].n.toLowerCase()} at ${slots[slot].t}` : ""}` : "Choose a day to begin."}
               </p>
-              <button disabled={!ready} onClick={() => setDone(true)} className="mt-6 w-full bg-bone text-ink py-4 text-[11px] tracking-[.3em] uppercase hover:bg-clay hover:text-bone transition-colors disabled:opacity-25 disabled:hover:bg-bone disabled:hover:text-ink">Reserve this viewing</button>
-              <p className="text-xs text-bone/40 font-light mt-4 text-center">No payment. Free to reschedule up to the day before.</p>
+              <button disabled={!ready} onClick={submitViewingRequest} className="mt-6 w-full bg-bone text-ink py-4 text-[11px] tracking-[.3em] uppercase hover:bg-clay hover:text-bone transition-colors disabled:opacity-25 disabled:hover:bg-bone disabled:hover:text-ink">Reserve this viewing</button>
+              <p className="text-xs text-bone/40 font-light mt-4 text-center">Phone, WhatsApp and property updates are separate opt-ins. A mobile number is needed only for the channels you select.</p>
             </div>
           </div>
         </aside>
