@@ -1,5 +1,5 @@
 export const LOADING_CONFIG = {
-  heroSrc: "/img/river.png",
+  heroSrc: "/img/river.webp",
 
   mobile: {
     frameStart: "inset(10% 10% 10% 10% round 20px)",

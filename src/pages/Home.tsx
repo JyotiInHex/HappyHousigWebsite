@@ -103,7 +103,7 @@ function Imagine() {
         <Reveal className="md:col-span-8">
           <div className="relative aspect-[4/3] md:aspect-[16/11] overflow-hidden">
             <img
-              src="/img/loft.png"
+              src="/img/loft.webp"
               alt="Living room reimagined"
               className="absolute inset-0 size-full object-cover transition-all duration-[1800ms] ease-out"
               style={{
@@ -142,7 +142,7 @@ export default function Home() {
     <div>
       <section className="relative h-screen overflow-hidden text-bone">
         <img
-          src="/img/river.png"
+          src="/img/river.webp"
           alt=""
           data-speed="0.2"
           className="absolute -top-[15%] left-0 w-full h-[130%] object-cover drift"
@@ -255,7 +255,7 @@ export default function Home() {
       <NextStop
         to="/portfolio"
         title="The Portfolio"
-        img="/img/khanapara.png"
+        img="/img/khanapara.webp"
         blurb="Six houses, three collections, one slow afternoon."
       />
     </div>

@@ -59,7 +59,7 @@ export default function Journal() {
   return (
     <div>
       <section className="min-h-screen relative flex flex-col justify-center px-6 md:px-14 pt-36 pb-20 text-bone overflow-hidden">
-        <img src="/img/hill.png" alt="" data-speed="0.2" className="absolute -top-[15%] left-0 w-full h-[130%] object-cover" />
+        <img src="/img/hill.webp" alt="" data-speed="0.2" className="absolute -top-[15%] left-0 w-full h-[130%] object-cover" />
         <div className="absolute inset-0 bg-ink/65" />
         <div className="relative max-w-5xl">
           <Eyebrow>3. The Curator's Journal</Eyebrow>
@@ -124,7 +124,7 @@ export default function Journal() {
           <Reveal><p className="font-serif italic text-3xl md:text-4xl font-light max-w-2xl mx-auto">There are no filters here, no sliders, no checkboxes. Only your words.</p></Reveal>
         </section>
       )}
-      <NextStop to="/experience" title="The Experience" img="/img/heritage.png" blurb="Choose a day. We will open the door." />
+      <NextStop to="/experience" title="The Experience" img="/img/heritage.webp" blurb="Choose a day. We will open the door." />
     </div>
   )
 }

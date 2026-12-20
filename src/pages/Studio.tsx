@@ -20,7 +20,7 @@ export default function Studio() {
   return (
     <div>
       <section className="relative h-screen overflow-hidden text-bone">
-        <img src="/img/studio.png" alt="" data-speed="0.2" className="absolute -top-[15%] left-0 w-full h-[130%] object-cover drift" />
+        <img src="/img/studio.webp" alt="" data-speed="0.2" className="absolute -top-[15%] left-0 w-full h-[130%] object-cover drift" />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/10 to-ink/75" />
         <div className="relative h-full flex flex-col justify-end px-6 md:px-14 pb-20 fadeup">
           <Eyebrow light>5. The Studio</Eyebrow>
@@ -82,7 +82,7 @@ export default function Studio() {
         </Reveal>
       </section>
 
-      <NextStop to="/" eyebrow="Return" title="The Collection" img="/img/river.png" blurb="Where the river is always waiting." />
+      <NextStop to="/" eyebrow="Return" title="The Collection" img="/img/river.webp" blurb="Where the river is always waiting." />
     </div>
   )
 }
