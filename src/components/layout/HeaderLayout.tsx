@@ -103,7 +103,7 @@ const HeaderLayout = () => {
             ))}
           </div>
           <div className="w-full">
-            {DEFAULT_NAV_ITEMS.slice(5, 7).map((item, index) => (
+            {DEFAULT_NAV_ITEMS.slice(5, 10).map((item, index) => (
               <Link
                 key={item.to}
                 to={item.to}
