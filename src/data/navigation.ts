@@ -16,6 +16,13 @@ export const journey: JourneyItem[] = [
     img: "/img/khanapara.png",
   },
   {
+    to: "/propgpt",
+    label: "PropGPT",
+    short: "PropGPT",
+    blurb: "Describe your next home and discover considered matches.",
+    img: "/img/studio.png",
+  },
+  {
     to: "/journal",
     label: "The Curator's Journal",
     short: "Journal",
@@ -47,7 +54,7 @@ export const journey: JourneyItem[] = [
 
 export const DEFAULT_NAV_ITEMS: JourneyItem[] = [
   {
-    to: "/collection",
+    to: "/",
     label: "The Collection",
     short: "Collection",
     blurb: "Curated residences and spatial objects.",
@@ -59,6 +66,13 @@ export const DEFAULT_NAV_ITEMS: JourneyItem[] = [
     short: "Portfolio",
     blurb: "Completed commissions across river and coast.",
     img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80",
+  },
+  {
+    to: "/propgpt",
+    label: "PropGPT",
+    short: "PropGPT",
+    blurb: "Describe your next home and discover considered matches.",
+    img: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=80",
   },
   {
     to: "/journal",
