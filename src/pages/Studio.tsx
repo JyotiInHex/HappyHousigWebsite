@@ -23,7 +23,7 @@ export default function Studio() {
         <img src="/img/studio.webp" alt="" data-speed="0.2" className="absolute -top-[15%] left-0 w-full h-[130%] object-cover drift" />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/10 to-ink/75" />
         <div className="relative h-full flex flex-col justify-end px-6 md:px-14 pb-20 fadeup">
-          <Eyebrow light>5. The Studio</Eyebrow>
+          <Eyebrow light>6. The Studio</Eyebrow>
           <h1 className="font-serif font-light text-6xl md:text-[9rem] leading-[.95] max-w-5xl"><Words text="Small on purpose." em="Local by birth." emClass="text-bone/80" /></h1>
         </div>
       </section>

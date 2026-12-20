@@ -34,7 +34,8 @@ export default function Experience() {
   // Concept: Sundays are private for the team; a few days are deterministically "taken".
   const closed = (d: Date) => d < today || d.getDay() === 0 || (d.getDate() * 7 + d.getMonth()) % 11 === 0
   const canPrev = month > new Date(today.getFullYear(), today.getMonth(), 1)
-  const ready = date && slot !== null && name.trim() && phone.trim().length >= 8
+  const [consent, setConsent] = useState(false)
+  const ready = date && slot !== null && name.trim() && phone.trim().length >= 8 && consent
 
   const ics = () => {
     if (!date || slot === null) return
@@ -71,7 +72,7 @@ export default function Experience() {
     <div>
       <section className="pt-44 pb-12 px-6 md:px-14 max-w-5xl">
         <Reveal>
-          <Eyebrow>4. The Experience</Eyebrow>
+          <Eyebrow>5. The Experience</Eyebrow>
           <h1 className="font-serif font-light text-6xl md:text-9xl leading-[.95]">Choose a day. <em className="text-clay">We'll open the door.</em></h1>
           <p className="mt-10 text-ink/60 font-light leading-loose max-w-xl">Private viewings last ninety minutes and are always one household at a time. No crowds, no brochures. Just you, your curator and the house.</p>
         </Reveal>
@@ -141,6 +142,11 @@ export default function Experience() {
                 return <button key={x} onClick={() => setExtras(on ? extras.filter((e) => e !== x) : [...extras, x])} className={`px-4 py-2 text-sm font-light border transition-colors ${on ? "border-clay bg-clay/15" : "border-ink/20 hover:border-ink"}`}>{on ? "✓ " : ""}{x}</button>
               })}
             </div>
+            <label className="mt-8 flex items-start gap-4 cursor-pointer border-t border-ink/15 pt-6">
+              <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 size-4 accent-[#a8845f]" />
+              <span className="text-sm font-light text-ink/65 leading-relaxed">I permit HappyHousing to contact me about this viewing only. No broker calls, no shared numbers, and I can withdraw at any time. <Link to="/platform" className="underline underline-offset-4 hover:text-clay">How consent works</Link></span>
+            </label>
+            
           </div>
         </div>
 

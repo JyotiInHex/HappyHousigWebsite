@@ -230,6 +230,19 @@ export default function Home() {
         </section>
       ))}
 
+      <section className="bg-deep text-bone py-32 md:py-44 px-6 md:px-16">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-end">
+          <Reveal className="md:col-span-7">
+            <Eyebrow light>Our promise</Eyebrow>
+            <h2 className="font-serif text-5xl md:text-7xl leading-[1.02]">No repeated calls. <em className="text-mint">You stay in control.</em></h2>
+          </Reveal>
+          <Reveal delay={150} className="md:col-span-5">
+            <p className="text-bone/65 leading-loose">Behind the stories is a simple platform: a housing assistant to guide you, enquiries that only happen with your permission, and a locker for every document along the way.</p>
+            <Link to="/platform" className="group inline-flex items-center gap-4 mt-8 text-[11px] tracking-[.3em] uppercase text-mint">See the platform <span className="block h-px w-10 bg-mint transition-all duration-500 group-hover:w-20" /></Link>
+          </Reveal>
+        </div>
+      </section>
+
       <Imagine />
 
       <section className="py-32 md:py-48 px-6 text-center">

@@ -62,7 +62,7 @@ export default function Journal() {
         <img src="/img/hill.webp" alt="" data-speed="0.2" className="absolute -top-[15%] left-0 w-full h-[130%] object-cover" />
         <div className="absolute inset-0 bg-ink/65" />
         <div className="relative max-w-5xl">
-          <Eyebrow>3. The Curator's Journal</Eyebrow>
+          <Eyebrow>4. The Curator's Journal · powered by PropGPT</Eyebrow>
           <h1 className="font-serif font-light text-5xl md:text-8xl leading-[.98] fadeup">Tell us how you wish to <em className="text-clay">live.</em></h1>
           <form onSubmit={(e) => { e.preventDefault(); run() }} className="mt-14">
             <label htmlFor="q" className="sr-only">Describe your ideal Guwahati</label>

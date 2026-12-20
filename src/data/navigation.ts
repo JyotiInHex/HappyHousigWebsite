@@ -16,6 +16,13 @@ export const journey: JourneyItem[] = [
     img: "/img/khanapara.png",
   },
   {
+    to: "/platform",
+    label: "The Platform",
+    short: "Platform",
+    blurb: "PropGPT, enquiries on your terms, and your Housing Locker.",
+    img: "/img/loft.webp",
+  },
+  {
     to: "/journal",
     label: "The Curator's Journal",
     short: "Journal",
