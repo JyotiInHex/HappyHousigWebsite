@@ -29,7 +29,7 @@ export default function Experience() {
   const [done, setDone] = useState(false)
   const [callConsent, setCallConsent] = useState(false)
   const [whatsAppConsent, setWhatsAppConsent] = useState(false)
-  const [updatesConsent, setUpdatesConsent] = useState(false)
+  const [updatesConsent, setUpdatesConsent] = useState(() => readContactPreferences().propertyUpdates)
 
   const p = bySlug(slug)!
   const first = new Date(month.getFullYear(), month.getMonth(), 1)
@@ -43,11 +43,10 @@ export default function Experience() {
 
   const submitViewingRequest = () => {
     if (!ready || !date || slot === null) return;
-    const current = readContactPreferences();
     saveContactPreferences({
       viewingCall: callConsent,
       viewingWhatsApp: whatsAppConsent,
-      propertyUpdates: updatesConsent || current.propertyUpdates,
+      propertyUpdates: updatesConsent,
     });
     setDone(true);
   };
