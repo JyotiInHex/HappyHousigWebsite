@@ -40,7 +40,18 @@ export default function Experience() {
   const canPrev = month > new Date(today.getFullYear(), today.getMonth(), 1)
   const ready = Boolean(date && slot !== null && name.trim() && phone.trim().length >= 8 && callConsent)
 
-  const submitViewingRequest = () => {\n    if (!ready || !date || slot === null) return;\n    const current = readContactPreferences();\n    saveContactPreferences({\n      viewingCall: callConsent,\n      viewingWhatsApp: whatsAppConsent,\n      propertyUpdates: updatesConsent || current.propertyUpdates,\n    });\n    setDone(true);\n  };\n\n  const ics = () => {
+  const submitViewingRequest = () => {
+    if (!ready || !date || slot === null) return;
+    const current = readContactPreferences();
+    saveContactPreferences({
+      viewingCall: callConsent,
+      viewingWhatsApp: whatsAppConsent,
+      propertyUpdates: updatesConsent || current.propertyUpdates,
+    });
+    setDone(true);
+  };
+
+  const ics = () => {
     if (!date || slot === null) return
 
     downloadCalendarEvent({
@@ -133,7 +144,22 @@ export default function Experience() {
               <label className="block"><span className="text-[10px] tracking-[.3em] uppercase text-ink/45">Mobile</span>
                 <input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" placeholder="+91" className="mt-1 w-full bg-transparent border-b border-ink/30 focus:border-ink outline-none py-2 font-serif text-2xl" /></label>
             </div>
-            <div className="mt-8 space-y-4 border-t border-ink/15 pt-6">\n              <label className="flex items-start gap-3 text-sm leading-relaxed">\n                <input type="checkbox" checked={callConsent} onChange={(e) => setCallConsent(e.target.checked)} className="mt-1 size-4 shrink-0 accent-clay" />\n                <span>I agree that Happy Housing may call me on this number solely to confirm and coordinate this private viewing. This permission is required to request a viewing.</span>\n              </label>\n              <label className="flex items-start gap-3 text-sm leading-relaxed">\n                <input type="checkbox" checked={whatsAppConsent} onChange={(e) => setWhatsAppConsent(e.target.checked)} className="mt-1 size-4 shrink-0 accent-clay" />\n                <span>Optional: Happy Housing may send me WhatsApp messages about this viewing.</span>\n              </label>\n              <label className="flex items-start gap-3 text-sm leading-relaxed">\n                <input type="checkbox" checked={updatesConsent} onChange={(e) => setUpdatesConsent(e.target.checked)} className="mt-1 size-4 shrink-0 accent-clay" />\n                <span>Optional: send me occasional property updates. I can withdraw this permission at any time.</span>\n              </label>\n              <Link to="/privacy" className="inline-block text-[10px] tracking-[.2em] uppercase text-clay underline underline-offset-4">Manage contact and privacy preferences</Link>\n            </div>\n            <div className="mt-8 flex items-center gap-6">
+            <div className="mt-8 space-y-4 border-t border-ink/15 pt-6">
+              <label className="flex items-start gap-3 text-sm leading-relaxed">
+                <input type="checkbox" checked={callConsent} onChange={(e) => setCallConsent(e.target.checked)} className="mt-1 size-4 shrink-0 accent-clay" />
+                <span>I agree that Happy Housing may call me on this number solely to confirm and coordinate this private viewing. This permission is required to request a viewing.</span>
+              </label>
+              <label className="flex items-start gap-3 text-sm leading-relaxed">
+                <input type="checkbox" checked={whatsAppConsent} onChange={(e) => setWhatsAppConsent(e.target.checked)} className="mt-1 size-4 shrink-0 accent-clay" />
+                <span>Optional: Happy Housing may send me WhatsApp messages about this viewing.</span>
+              </label>
+              <label className="flex items-start gap-3 text-sm leading-relaxed">
+                <input type="checkbox" checked={updatesConsent} onChange={(e) => setUpdatesConsent(e.target.checked)} className="mt-1 size-4 shrink-0 accent-clay" />
+                <span>Optional: send me occasional property updates. I can withdraw this permission at any time.</span>
+              </label>
+              <Link to="/privacy" className="inline-block text-[10px] tracking-[.2em] uppercase text-clay underline underline-offset-4">Manage contact and privacy preferences</Link>
+            </div>
+            <div className="mt-8 flex items-center gap-6">
               <span className="text-[10px] tracking-[.3em] uppercase text-ink/45">Guests</span>
               <button onClick={() => setGuests(Math.max(1, guests - 1))} className="size-9 rounded-full border border-ink/25" aria-label="Fewer guests">−</button>
               <span className="font-serif text-2xl w-4 text-center">{guests}</span>
