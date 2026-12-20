@@ -48,6 +48,108 @@ const steps = [
   },
 ];
 
+function Imagine() {
+  const [i, setI] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [prompt, setPrompt] = useState("");
+  const t = useRef(0);
+  const gen = (n: number) => {
+    if (busy) return;
+    setBusy(true);
+    clearTimeout(t.current);
+    t.current = window.setTimeout(() => {
+      setI(n);
+      setBusy(false);
+    }, 1800);
+  };
+  const s = styles[i];
+  return (
+    <section className="bg-ink text-bone py-32 md:py-48 px-6 md:px-16">
+      <div className="max-w-7xl mx-auto grid md:grid-cols-12 gap-12">
+        <div className="md:col-span-4 md:pt-10">
+          <Reveal>
+            <Eyebrow>Chapter IV · Imagine</Eyebrow>
+            <h2 className="font-serif font-light text-5xl md:text-6xl leading-[1.05]">
+              Furnish it with <em>a feeling.</em>
+            </h2>
+            <p className="mt-8 text-bone/60 font-light leading-relaxed">
+              Empty rooms are hard to love. Describe a life, and our studio's AI
+              will dream the room around it. These are not promises of
+              furniture, only of possibility.
+            </p>
+          </Reveal>
+          <Reveal delay={150} className="mt-12">
+            {styles.map((x, n) => (
+              <button
+                key={x.k}
+                onClick={() => gen(n)}
+                className={`w-full flex items-baseline justify-between border-t border-bone/15 py-4 text-left transition-colors ${n === i && !busy ? "text-bone" : "text-bone/45 hover:text-bone"}`}
+              >
+                <span className="font-serif text-2xl italic">{x.k}</span>
+                <span className="text-[10px] tracking-[.3em] uppercase">
+                  {n === i && !busy ? "Now showing" : "Envision"}
+                </span>
+              </button>
+            ))}
+            <div className="border-t border-bone/15" />
+          </Reveal>
+          <Reveal delay={250} className="mt-10">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                gen((i + 1 + Math.floor(Math.random() * 3)) % styles.length);
+              }}
+              className="flex items-end gap-4 border-b border-bone/30 pb-3 focus-within:border-bone transition-colors"
+            >
+              <input
+                value={prompt}
+                onChange={(e) => setPrompt(e.target.value)}
+                placeholder="Bihu evenings, a harmonium, family staying late…"
+                className="flex-1 bg-transparent outline-none placeholder:text-bone/30 font-serif italic text-xl"
+              />
+              <button className="text-[10px] tracking-[.3em] uppercase text-clay hover:text-bone transition-colors">
+                Dream
+              </button>
+            </form>
+          </Reveal>
+        </div>
+        <Reveal className="md:col-span-8">
+          <div className="relative aspect-[4/3] md:aspect-[16/11] overflow-hidden">
+            <img
+              src="/img/loft.webp"
+              alt="Living room reimagined"
+              className="absolute inset-0 size-full object-cover transition-all duration-[1800ms] ease-out"
+              style={{
+                filter: busy ? "blur(18px) brightness(.5)" : s.f,
+                transform: busy ? "scale(1.08)" : "scale(1)",
+              }}
+            />
+            <div
+              className="absolute inset-0 transition-colors duration-[1800ms]"
+              style={{ background: s.tint }}
+            />
+            {busy && <div className="absolute inset-0 shimmer" />}
+            <div className="absolute left-6 top-6 text-[10px] tracking-[.3em] uppercase bg-ink/50 backdrop-blur px-3 py-2 flex items-center gap-3">
+              <span
+                className={`size-1.5 rounded-full bg-clay ${busy ? "animate-pulse" : ""}`}
+              />
+              {busy ? "Composing interior…" : "AI concept · " + s.k}
+            </div>
+            <div className="absolute inset-x-0 bottom-0 p-6 md:p-10 bg-gradient-to-t from-ink/80 to-transparent">
+              <p
+                className="font-serif italic text-2xl md:text-3xl max-w-xl font-light transition-opacity duration-700"
+                style={{ opacity: busy ? 0 : 1 }}
+              >
+                {s.cap}
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <div>
@@ -248,6 +350,9 @@ export default function Home() {
         title="Find your next home"
         img="/img/khanapara.webp"
         blurb="Explore the collection at your own pace."
+        title="The Portfolio"
+        img="/img/khanapara.webp"
+        blurb="Six houses, three collections, one slow afternoon."
       />
     </div>
   );
