@@ -34,6 +34,7 @@ function matchesSearch(property: (typeof properties)[number], query: string) {
 export default function Portfolio() {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("all");
+  const [area, setArea] = useState("all");
   const [bedrooms, setBedrooms] = useState("any");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
@@ -67,6 +68,7 @@ export default function Portfolio() {
       return (
         matchesSearch(property, query) &&
         (kind === "all" || property.kind === kind) &&
+        (area === "all" || property.area === area) &&
         (bedrooms === "any" || property.beds >= Number(bedrooms)) &&
         (min === null || price >= min) &&
         (max === null || price <= max) &&
@@ -78,7 +80,7 @@ export default function Portfolio() {
     if (sort === "price-high") return results.sort((a, b) => getPropertyPriceInCrores(b) - getPropertyPriceInCrores(a));
     if (sort === "newest") return results.sort((a, b) => getPropertyYear(b) - getPropertyYear(a));
     return results;
-  }, [bedrooms, kind, maxPrice, minPrice, query, savedOnly, savedSlugs, sort]);
+  }, [area, bedrooms, kind, maxPrice, minPrice, query, savedOnly, savedSlugs, sort]);
 
   const comparedProperties = properties.filter((property) => compareSlugs.includes(property.slug));
 
@@ -97,6 +99,7 @@ export default function Portfolio() {
   const resetFilters = () => {
     setQuery("");
     setKind("all");
+    setArea("all");
     setBedrooms("any");
     setMinPrice("");
     setMaxPrice("");
@@ -120,7 +123,7 @@ export default function Portfolio() {
 
       <section className="px-6 md:px-14 pb-28">
         <div className="border-y border-ink/15 py-8 space-y-6">
-          <div className="grid md:grid-cols-[1.5fr_1fr_1fr] gap-4">
+          <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-4">
             <label className="block">
               <span className="block text-[10px] tracking-[.3em] uppercase text-ink/45 mb-2">Search homes</span>
               <input
@@ -135,6 +138,13 @@ export default function Portfolio() {
               <select value={kind} onChange={(event) => setKind(event.target.value)} className="w-full bg-transparent border-b border-ink/30 py-3 outline-none">
                 <option value="all">All property styles</option>
                 {[...new Set(properties.map((property) => property.kind))].map((value) => <option key={value} value={value}>{value}</option>)}
+              </select>
+            </label>
+            <label className="block">
+              <span className="block text-[10px] tracking-[.3em] uppercase text-ink/45 mb-2">Neighbourhood</span>
+              <select value={area} onChange={(event) => setArea(event.target.value)} className="w-full bg-transparent border-b border-ink/30 py-3 outline-none">
+                <option value="all">All neighbourhoods</option>
+                {[...new Set(properties.map((property) => property.area))].map((value) => <option key={value} value={value}>{value}</option>)}
               </select>
             </label>
             <label className="block">
