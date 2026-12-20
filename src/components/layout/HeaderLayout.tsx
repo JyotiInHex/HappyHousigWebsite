@@ -2,7 +2,7 @@ import React from "react";
 import { DEFAULT_NAV_ITEMS, journey } from "@/data/navigation";
 import { useSiteMenu } from "@/hooks/useSiteMenu";
 import { Link } from "react-router";
-import logoImg from "../logo.png"
+import logoImg from "/img/logo.png"
 
 const HeaderLayout = () => {
   const { open, setOpen, hoveredItem, setHoveredItem } = useSiteMenu(
