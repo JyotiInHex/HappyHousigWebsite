@@ -193,7 +193,7 @@ export default function Experience() {
         </aside>
       </section>
 
-      <NextStop to="/studio" title="The Studio" img="/img/studio.png" blurb="Who will be standing beside you at the gate." />
+      <NextStop to="/studio" title="The Studio" img="/img/studio.webp" blurb="Who will be standing beside you at the gate." />
     </div>
   )
 }

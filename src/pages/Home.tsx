@@ -53,7 +53,7 @@ export default function Home() {
     <div>
       <section className="relative min-h-[88svh] overflow-hidden text-bone">
         <img
-          src="/img/river.png"
+          src="/img/river.webp"
           alt=""
           data-speed="0.2"
           className="absolute -top-[15%] left-0 h-[130%] w-full object-cover drift"
@@ -246,7 +246,7 @@ export default function Home() {
         to="/portfolio"
         eyebrow="Start with what matters to you"
         title="Find your next home"
-        img="/img/khanapara.png"
+        img="/img/khanapara.webp"
         blurb="Explore the collection at your own pace."
       />
     </div>

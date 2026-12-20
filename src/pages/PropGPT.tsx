@@ -154,7 +154,7 @@ export default function PropGPT() {
         </div>
       </section>
 
-      <NextStop to="/portfolio" eyebrow="Continue exploring" title="The Portfolio" img="/img/khanapara.png" blurb="Browse every considered residence in the collection." />
+      <NextStop to="/portfolio" eyebrow="Continue exploring" title="The Portfolio" img="/img/khanapara.webp" blurb="Browse every considered residence in the collection." />
     </div>
   );
 }

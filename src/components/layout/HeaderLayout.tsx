@@ -2,7 +2,7 @@ import React from "react";
 import { DEFAULT_NAV_ITEMS, journey } from "@/data/navigation";
 import { useSiteMenu } from "@/hooks/useSiteMenu";
 import { Link } from "react-router";
-import logoImg from "/img/logo.png"
+import logoImg from "/img/logo.webp";
 
 const HeaderLayout = () => {
   const { open, setOpen, hoveredItem, setHoveredItem } = useSiteMenu(
@@ -69,39 +69,71 @@ const HeaderLayout = () => {
         inert={!open}
       >
         <nav
-          className="relative flex h-full flex-col justify-center px-8 md:px-24 bg-white rounded-2xl"
+          className="relative h-full grid grid-cols-1 md:grid-cols-2 items-end px-8 p-10 md:pb-20 md:px-24 bg-white rounded-2xl"
           onMouseLeave={() => setHoveredItem(null)}
         >
-          {DEFAULT_NAV_ITEMS.map((item, index) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              onMouseEnter={() => setHoveredItem(index)}
-              onClick={() => item.to === location.pathname && setOpen(false)}
-              className={`menu-item group py-2 flex items-center gap-6 transition-opacity duration-500 md:py-3 ${
-                hoveredItem !== null && hoveredItem !== index
-                  ? "opacity-30"
-                  : ""
-              }`}
-              style={{
-                transitionDelay: open ? `${350 + index * 90}ms` : "0ms",
-              }}
-            >
-              <picture className="w-0 h-18 md:h-30 group-hover:w-30 md:group-hover:w-50 transition-width duration-200 ease-linear">
-                <img
-                  key={item.to}
-                  src={item.img}
-                  className="h-full w-fit object-cover rounded-xl"
-                />
-              </picture>
+          <div className="w-full">
+            {DEFAULT_NAV_ITEMS.slice(0, 5).map((item, index) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                onMouseEnter={() => setHoveredItem(index)}
+                onClick={() => item.to === location.pathname && setOpen(false)}
+                className={`menu-item group py-2 flex items-center gap-6 transition-opacity duration-500 md:py-3 ${
+                  hoveredItem !== null && hoveredItem !== index
+                    ? "opacity-30"
+                    : ""
+                }`}
+                style={{
+                  transitionDelay: open ? `${350 + index * 90}ms` : "0ms",
+                }}
+              >
+                <picture className="w-0 h-18 md:h-30 group-hover:w-30 md:group-hover:w-50 transition-width duration-200 ease-linear">
+                  <img
+                    key={item.to}
+                    src={item.img}
+                    className="h-full w-fit object-cover rounded-xl"
+                  />
+                </picture>
 
-              <h5 className="font-label font-bold text-2xl tracking-tight transition-transform duration-700 group-hover:translate-x-3 md:text-7xl min-w-0 truncate">
-                {item.short}
-              </h5>
-            </Link>
-          ))}
+                <h5 className="font-label font-bold text-xl tracking-tight transition-transform duration-700 group-hover:translate-x-3 md:text-7xl min-w-0 truncate">
+                  {item.short}
+                </h5>
+              </Link>
+            ))}
+          </div>
+          <div className="w-full">
+            {DEFAULT_NAV_ITEMS.slice(5, 7).map((item, index) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                onMouseEnter={() => setHoveredItem(index)}
+                onClick={() => item.to === location.pathname && setOpen(false)}
+                className={`menu-item group py-2 flex items-center gap-6 transition-opacity duration-500 md:py-3 ${
+                  hoveredItem !== null && hoveredItem !== index
+                    ? "opacity-30"
+                    : ""
+                }`}
+                style={{
+                  transitionDelay: open ? `${350 + index * 90}ms` : "0ms",
+                }}
+              >
+                <picture className="w-0 h-18 md:h-30 group-hover:w-30 md:group-hover:w-50 transition-width duration-200 ease-linear">
+                  <img
+                    key={item.to}
+                    src={item.img}
+                    className="h-full w-fit object-cover rounded-xl"
+                  />
+                </picture>
+
+                <h5 className="font-label font-bold text-xl tracking-tight transition-transform duration-700 group-hover:translate-x-3 md:text-7xl min-w-0 truncate">
+                  {item.short}
+                </h5>
+              </Link>
+            ))}
+          </div>
           <p
-            className="menu-item mt-20 font-hand text-sm md:text-3xl font-medium text-center text-ink/55"
+            className="menu-item col-span-2 font-hand text-sm md:text-3xl font-medium text-center text-ink/55"
             style={{ transitionDelay: open ? "900ms" : "0ms" }}
           >
             {hoveredItem !== null

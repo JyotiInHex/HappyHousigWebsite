@@ -293,7 +293,7 @@ export default function Portfolio() {
           <p className="font-serif italic text-3xl md:text-4xl max-w-2xl mx-auto font-light">The right home is more than a set of specifications. It should feel like yours.</p>
         </Reveal>
       </div>
-      <NextStop to="/journal" title="The Curator's Journal" img="/img/hill.png" blurb="Describe your ideal Guwahati in your own words." />
+      <NextStop to="/journal" title="The Curator's Journal" img="/img/hill.webp" blurb="Describe your ideal Guwahati in your own words." />
     </div>
   );
 }

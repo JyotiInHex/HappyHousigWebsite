@@ -8,7 +8,7 @@ export const properties: Property[] = [
     name: "Luit Terrace",
     area: "Bharalumukh",
     kind: "Riverside residence",
-    img: "/img/river.png",
+    img: "/img/river.webp",
     focal: "50% 60%",
     line: "The river arrives every evening, and the whole house turns to face it.",
     story:
@@ -56,7 +56,7 @@ export const properties: Property[] = [
     name: "Rongali House",
     area: "Khanapara",
     kind: "Contemporary villa",
-    img: "/img/khanapara.png",
+    img: "/img/khanapara.webp",
     focal: "50% 50%",
     line: "Bamboo, rain and a quiet that you did not know a city could keep.",
     story:
@@ -107,7 +107,7 @@ export const properties: Property[] = [
     name: "The Ganeshguri Loft",
     area: "G.S. Road",
     kind: "Contemporary apartment",
-    img: "/img/loft.png",
+    img: "/img/loft.webp",
     focal: "50% 50%",
     line: "The city at your window, the hills at the end of the street.",
     story:
@@ -158,7 +158,7 @@ export const properties: Property[] = [
     name: "The Uzanbazar Verandah",
     area: "Uzan Bazaar",
     kind: "Heritage Assam-type house",
-    img: "/img/heritage.png",
+    img: "/img/heritage.webp",
     focal: "50% 55%",
     line: "A house that knows how to receive guests, and has done so for ninety years.",
     story:
@@ -210,7 +210,7 @@ export const properties: Property[] = [
     name: "Nilachal Terrace",
     area: "Kamakhya Hills",
     kind: "Hillside residence",
-    img: "/img/hill.png",
+    img: "/img/hill.webp",
     focal: "50% 50%",
     line: "Wake above the mist and watch the city and river come into focus.",
     story:
@@ -265,7 +265,7 @@ export const properties: Property[] = [
     name: "The Sonapur Tea Bungalow",
     area: "Sonapur",
     kind: "Estate bungalow",
-    img: "/img/tea.png",
+    img: "/img/tea.webp",
     focal: "50% 55%",
     line: "A white verandah, a pot of first flush, and a horizon that belongs to you.",
     story:
