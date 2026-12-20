@@ -18,7 +18,7 @@ function parseCriteria(prompt: string): SearchCriteria {
   const normalized = prompt.toLowerCase();
   const criteria: SearchCriteria = {};
 
-  const bedroomMatch = normalized.match(/(\d+)\s*(?:\+\s*)?(?:bed(?:room)?s?|bhk)/);
+  const bedroomMatch = normalized.match(/(\d+)\s*(?:\+\s*)?[- ]?(?:bed(?:room)?s?|bhk)/);
   if (bedroomMatch) criteria.bedrooms = Number(bedroomMatch[1]);
 
   const budgetMatch = normalized.match(/(?:under|below|upto|up to|less than|max(?:imum)?(?: budget)?|within)\s*(?:₹\s*)?(\d+(?:\.\d+)?)\s*(cr|crore|crores|lakh|lakhs|l)?\b/);
