@@ -1,7 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import App from "./App";
+// @ts-ignore: CSS imports are handled by the Vite bundler.
 import "./global.css";
+import App from "./App";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
